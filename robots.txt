@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://runlocaltools.com/SDSOrbit/sitemap.xml
+Sitemap: https://sdsorbit.runlocaltools.com/sitemap.xml

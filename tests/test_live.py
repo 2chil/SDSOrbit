@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""SDSOrbit live end-to-end test against https://runlocaltools.com/SDSOrbit/ .
+"""SDSOrbit live end-to-end test against https://sdsorbit.runlocaltools.com/ .
 
 Verifies the deployed GitHub Pages site:
-  * 2chil.github.io/SDSOrbit/ -> 301 -> https://runlocaltools.com/SDSOrbit/
+  * 2chil.github.io/SDSOrbit/ -> 301 -> https://sdsorbit.runlocaltools.com/
   * all static pages/assets 200, canonical + JSON-LD + sitemap + robots live
   * load sample -> 16/16, screening result, download SDS DRAFT PDF (16 sections, disclaimer, vector pictograms)
   * GHS label preview + 4 label PDF presets (exact sizes, vector pictograms, disclaimer)
   * JSON backup / restore round trip
   * mobile 390x844 no overflow + label PDF download
-  * network audit: only runlocaltools.com GETs, zero console/page errors, no cookies
+  * network audit: only sdsorbit.runlocaltools.com GETs, zero console/page errors, no cookies
 
 Run:
     FONTCONFIG_FILE=/workspace/work/ocr-tool/tests_dev/fonts.conf \
@@ -33,8 +33,8 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-BASE = "https://runlocaltools.com/SDSOrbit/"
-HOST = "runlocaltools.com"
+BASE = "https://sdsorbit.runlocaltools.com/"
+HOST = "sdsorbit.runlocaltools.com"
 results = []
 
 
@@ -77,7 +77,7 @@ async def main():
     # --- redirect + static ----------------------------------------------------
     st, _, loc = fetch("https://2chil.github.io/SDSOrbit/", follow=False)
     check("2chil.github.io/SDSOrbit/ -> 301", st == 301, st)
-    check("redirect target is https runlocaltools.com/SDSOrbit/", loc.rstrip("/") == BASE.rstrip("/"), loc)
+    check("redirect target is https sdsorbit.runlocaltools.com/", loc.rstrip("/") == BASE.rstrip("/"), loc)
 
     for p in ["", "faq.html", "about.html", "privacy.html", "robots.txt", "sitemap.xml",
               "assets/style.css", "assets/app.js", "assets/ghs-data.js", "assets/sds-engine.js",
@@ -110,7 +110,7 @@ async def main():
         page.on("pageerror", lambda e: audit["page_errors"].append(str(e)))
 
         await page.goto(BASE, wait_until="networkidle")
-        check("live: url is https runlocaltools.com/SDSOrbit/", page.url.startswith(BASE))
+        check("live: url is https sdsorbit.runlocaltools.com/", page.url.startswith(BASE))
         check("live: 0/16 on blank start", "0 of 16" in (await page.text_content("#progress-text")))
         check("live: 16 section cards", await page.locator(".sec-card").count() == 16)
         await page.screenshot(path=str(SHOTS / "live-landing.png"))
@@ -208,7 +208,7 @@ async def main():
         check("live network: zero failed responses", len(audit["failed"]) == 0, audit["failed"][:3])
         check("live network: all GET", all(r["method"] == "GET" for r in audit["requests"]))
         hosts = sorted(set(re.sub(r"^https?://([^/]+).*$", r"\1", r["url"]) for r in audit["requests"]))
-        check("live network: only runlocaltools.com", hosts == [HOST], hosts)
+        check("live network: only sdsorbit.runlocaltools.com", hosts == [HOST], hosts)
         check("live network: no request bodies", all(not r["post"] for r in audit["requests"]))
         check("live: no cookies", (await page.evaluate("document.cookie")) == "")
         await ctx.close()

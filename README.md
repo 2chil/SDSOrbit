@@ -1,6 +1,6 @@
 # SDSOrbit — Local 16-Section SDS DRAFT Writer & GHS Label Maker
 
-**Live:** https://runlocaltools.com/SDSOrbit/ (GitHub Pages, `main` branch root — served under the RunLocalTools custom domain)
+**Live:** https://sdsorbit.runlocaltools.com/ (GitHub Pages, `main` branch root — served under the RunLocalTools custom domain)
 
 SDSOrbit is a free, static web tool that helps small chemical, cosmetics, soap, candle and cleaning-product makers draft a 16-section OSHA HazCom / GHS **safety data sheet (DRAFT)** and a printable **GHS label** — entirely in the browser. Ingredients, concentrations, CAS numbers and supplier details never leave the tab: there is no upload endpoint, no account, no analytics script and no external request.
 
@@ -41,7 +41,7 @@ assets/style.css          Dark theme, responsive layout, white label preview
 assets/favicon.svg, assets/og-image.png (1200×630)
 assets/vendor/pdf-lib.min.js   pdf-lib 1.17.1 (MIT) — https://github.com/Hopding/pdf-lib
 tests/e2e.py              Local E2E (Playwright + PyMuPDF)
-tests/test_live.py        Live E2E against https://runlocaltools.com/SDSOrbit/
+tests/test_live.py        Live E2E against https://sdsorbit.runlocaltools.com/
 ```
 
 ## Run locally
@@ -61,7 +61,7 @@ LD_LIBRARY_PATH=/workspace/.tmp/sysroot/usr/lib/x86_64-linux-gnu \
 python3 tests/e2e.py         # local E2E
 FONTCONFIG_FILE=/workspace/work/ocr-tool/tests_dev/fonts.conf \
 LD_LIBRARY_PATH=/workspace/.tmp/sysroot/usr/lib/x86_64-linux-gnu \
-python3 tests/test_live.py   # live E2E against runlocaltools.com/SDSOrbit/
+python3 tests/test_live.py   # live E2E against sdsorbit.runlocaltools.com/
 ```
 
 ## Notes

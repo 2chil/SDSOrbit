@@ -46,7 +46,7 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-CANONICAL = "https://runlocaltools.com/SDSOrbit/"
+CANONICAL = "https://sdsorbit.runlocaltools.com/"
 DISCLAIMER = "DRAFT authoring helper — not legal/regulatory compliance certification"
 DISCLAIMER_LINE = "Always verify final SDS & GHS classifications with a qualified EHS/regulatory professional"
 
