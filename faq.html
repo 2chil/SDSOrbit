@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FAQ — SDSOrbit: Local SDS DRAFT &amp; GHS Label Generator</title>
+<meta name="description" content="Answers about SDSOrbit: is it free, is the SDS legally compliant, how the GHS screening works, supported label sizes, JSON backups and the planned Pro tier." />
+<link rel="canonical" href="https://runlocaltools.com/SDSOrbit/faq.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c12" />
+<meta property="og:site_name" content="SDSOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FAQ — SDSOrbit" />
+<meta property="og:description" content="Is SDSOrbit free? Is its SDS compliant? How does the conservative GHS screening work? Read the full FAQ." />
+<meta property="og:url" content="https://runlocaltools.com/SDSOrbit/faq.html" />
+<meta property="og:image" content="https://runlocaltools.com/SDSOrbit/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://runlocaltools.com/SDSOrbit/faq.html",
+  "mainEntity": [
+    {"@type":"Question","name":"Is SDSOrbit free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16-section SDS DRAFT editor, the GHS label generator, the vector PDF exports and JSON backups are free and unlimited. There is no account and no watermark registration."}},
+    {"@type":"Question","name":"Does SDSOrbit upload my formula?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files — no analytics, no ads, no external scripts."}},
+    {"@type":"Question","name":"Is the generated SDS legally compliant?","acceptedAnswer":{"@type":"Answer","text":"No. SDSOrbit is a DRAFT authoring helper — not legal or regulatory compliance certification. Always verify final SDS and GHS classifications with a qualified EHS or regulatory professional before issuing a document."}},
+    {"@type":"Question","name":"Which SDS format does SDSOrbit follow?","acceptedAnswer":{"@type":"Answer","text":"The 16-section order of OSHA HazCom 2012 (29 CFR 1910.1200(g), Appendix D): Identification; Hazard(s) identification; Composition/information on ingredients; First-aid measures; Fire-fighting measures; Accidental release measures; Handling and storage; Exposure controls/personal protection; Physical and chemical properties; Stability and reactivity; Toxicological information; Ecological information; Disposal considerations; Transport information; Regulatory information; Other information."}},
+    {"@type":"Question","name":"How does the conservative hazard screening work?","acceptedAnswer":{"@type":"Answer","text":"You enter each ingredient's concentration (% w/w) and tick the hazard classes declared on the component's SDS or label. SDSOrbit sums the relevant concentrations and compares them with simplified conservative cut-offs: flammable liquid Cat 1 ≥95%, Cat 2 ≥60%, Cat 3 ≥25%, Cat 4 ≥10%; skin corrosion ≥5%; skin/eye irritation ≥10%; eye damage ≥3%; carcinogen/mutagen/reproductive ≥0.1% or ≥1%; STOT and aspiration ≥10%; aquatic ≥25%; corrosive to metals ≥25%; oxidising liquid ≥50%; and the ATE mixture formula for acute toxicity. Every result shows the basis it was derived from."}},
+    {"@type":"Question","name":"What are the GHS label sizes?","acceptedAnswer":{"@type":"Answer","text":"4×6 in portrait, 2×4 in small container, 4×2 in wide and a Letter 4-up sheet that fits four 4×2 in labels. The label PDF is a vector PDF at the exact physical size."}},
+    {"@type":"Question","name":"Which GHS pictograms are included?","acceptedAnswer":{"@type":"Answer","text":"All nine GHS pictograms are drawn as built-in vector graphics: GHS01 exploding bomb, GHS02 flame, GHS03 flame over circle, GHS04 gas cylinder, GHS05 corrosion, GHS06 skull and crossbones, GHS07 exclamation mark, GHS08 health hazard and GHS09 environment."}},
+    {"@type":"Question","name":"How are H and P statements chosen?","acceptedAnswer":{"@type":"Answer","text":"The screening suggests hazard statements for the classified hazard classes and a matching set of precautionary statements. You can untick any statement, or add any statement from the built-in GHS H and P statement library."}},
+    {"@type":"Question","name":"How is my work saved?","acceptedAnswer":{"@type":"Answer","text":"Use Save JSON to download the complete draft (product, ingredients, section text, label settings) and Load JSON to restore it on any device. With Autosave on, the draft is also kept in this browser's localStorage (key sdsorbit_draft_v1) only; Clear removes it."}},
+    {"@type":"Question","name":"Are trade-secret components protected?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick the CBI checkbox on an ingredient row and the composition table, Section 3 and the draft text refer to it as a trade-secret component withheld under 29 CFR 1910.1200(i) instead of listing its name, CAS or concentration. Because nothing is uploaded in the first place, the formula never leaves your device."}},
+    {"@type":"Question","name":"Which file formats are exported?","acceptedAnswer":{"@type":"Answer","text":"Vector PDF for the 16-section SDS DRAFT (US Letter) and the GHS label, plus a JSON backup of the whole draft. PDFs keep the DRAFT notice and the disclaimer on every page or label."}},
+    {"@type":"Question","name":"What will SDSOrbit Pro include?","acceptedAnswer":{"@type":"Answer","text":"Pro is planned as a one-time $19 lifetime license: multiple products with batch ZIP export, a custom company logo on the SDS and label, multilingual label templates (English, Spanish, French) and revision history. It is not on sale yet."}},
+    {"@type":"Question","name":"Does SDSOrbit work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and the editor, live label preview and PDF downloads work on phones and tablets in a modern browser."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SDSOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L96 50 L50 96 L4 50 Z" fill="#ffffff" stroke="#d0021b" stroke-width="7" stroke-linejoin="round"/><path d="M44 22 H56 L53.5 55 H46.5 Z" fill="#111"/><circle cx="50" cy="67" r="6.5" fill="#111"/></svg></span>
+      SDS<em>Orbit</em>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to SDSOrbit</a>
+    <h1>Frequently asked questions</h1>
+    <p>Everything about the local SDS DRAFT writer and GHS label generator.</p>
+
+    <div class="faq-list">
+      <details open><summary>Is SDSOrbit free?</summary><p>Yes. The 16-section SDS DRAFT editor, the GHS label generator, the vector PDF exports and JSON backups are free and unlimited. There is no account and no watermark registration.</p></details>
+      <details><summary>Does SDSOrbit upload my formula?</summary><p>No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files — no analytics, no ads, no external scripts.</p></details>
+      <details><summary>Is the generated SDS legally compliant?</summary><p>No. SDSOrbit is a DRAFT authoring helper — not legal or regulatory compliance certification. Always verify final SDS and GHS classifications with a qualified EHS or regulatory professional before issuing a document.</p></details>
+      <details><summary>Which SDS format does SDSOrbit follow?</summary><p>The 16-section order of OSHA HazCom 2012 (29 CFR 1910.1200(g), Appendix D): Identification; Hazard(s) identification; Composition/information on ingredients; First-aid measures; Fire-fighting measures; Accidental release measures; Handling and storage; Exposure controls/personal protection; Physical and chemical properties; Stability and reactivity; Toxicological information; Ecological information; Disposal considerations; Transport information; Regulatory information; Other information.</p></details>
+      <details><summary>How does the conservative hazard screening work?</summary>
+        <p>You enter each ingredient's concentration (% w/w) and tick the hazard classes declared on the component's SDS or label. SDSOrbit sums the relevant concentrations and compares them with simplified conservative cut-offs:</p>
+        <ul>
+          <li><strong>Flammable liquid</strong> — Cat 1 ≥ 95% (Cat 1 ingredients), Cat 2 ≥ 60% (Cat 1+2), Cat 3 ≥ 25% (Cat 1–3), Cat 4 ≥ 10% (Cat 1–4)</li>
+          <li><strong>Skin corrosion</strong> ≥ 5% (Cat 1); <strong>skin/eye irritation</strong> ≥ 10% (Cat 1+2); <strong>eye damage</strong> ≥ 3%</li>
+          <li><strong>Carcinogenicity / mutagenicity / reproductive toxicity</strong> ≥ 0.1% (Cat 1A/1B), ≥ 1% (Cat 2)</li>
+          <li><strong>STOT, aspiration, skin/respiratory sensitisation</strong> ≥ 10% (sensitisation ≥ 1%)</li>
+          <li><strong>Aquatic hazards</strong> ≥ 25%; <strong>corrosive to metals</strong> ≥ 25%; <strong>oxidising liquid</strong> ≥ 50%</li>
+          <li><strong>Acute toxicity</strong> — ATE mixture formula with category default values unless you enter a component ATE</li>
+        </ul>
+        <p>Every result shows the basis it was derived from (summed concentration and cut-off, or the ATE mix value). It is a screening aid, not the full regulatory algorithm, and flash-point or other measured data takes precedence.</p>
+      </details>
+      <details><summary>What are the GHS label sizes?</summary><p>4×6 in portrait, 2×4 in small container, 4×2 in wide and a Letter 4-up sheet that fits four 4×2 in labels. The label PDF is a vector PDF at the exact physical size.</p></details>
+      <details><summary>Which GHS pictograms are included?</summary><p>All nine GHS pictograms are drawn as built-in vector graphics: GHS01 exploding bomb, GHS02 flame, GHS03 flame over circle, GHS04 gas cylinder, GHS05 corrosion, GHS06 skull and crossbones, GHS07 exclamation mark, GHS08 health hazard and GHS09 environment.</p></details>
+      <details><summary>How are H and P statements chosen?</summary><p>The screening suggests hazard statements for the classified hazard classes and a matching set of precautionary statements. You can untick any statement, or add any statement from the built-in GHS H and P statement library.</p></details>
+      <details><summary>How is my work saved?</summary><p>Use <strong>Save JSON</strong> to download the complete draft (product, ingredients, section text, label settings) and <strong>Load JSON</strong> to restore it on any device. With Autosave on, the draft is also kept in this browser's localStorage (key <code>sdsorbit_draft_v1</code>) only; <strong>Clear</strong> removes it.</p></details>
+      <details><summary>Are trade-secret components protected?</summary><p>Yes. Tick the <strong>CBI</strong> checkbox on an ingredient row and the composition table, Section 3 and the draft text refer to it as a trade-secret component withheld under 29 CFR 1910.1200(i) instead of listing its name, CAS or concentration. Because nothing is uploaded in the first place, the formula never leaves your device.</p></details>
+      <details><summary>Which file formats are exported?</summary><p>Vector PDF for the 16-section SDS DRAFT (US Letter) and the GHS label, plus a JSON backup of the whole draft. PDFs keep the DRAFT notice and the disclaimer on every page or label.</p></details>
+      <details><summary>What will SDSOrbit Pro include?</summary><p>Pro is planned as a one-time $19 lifetime license: multiple products with batch ZIP export, a custom company logo on the SDS and label, multilingual label templates (English, Spanish, French) and revision history. It is not on sale yet.</p></details>
+      <details><summary>Does SDSOrbit work on mobile?</summary><p>Yes. The layout is responsive and the editor, live label preview and PDF downloads work on phones and tablets in a modern browser.</p></details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>SDSOrbit</strong> · Free local 16-section SDS DRAFT writer &amp; GHS label generator — 100% in your browser.</div>
+    <div class="footer-links"><a href="index.html#tool">Open the tool</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://runlocaltools.com/">RunLocalTools</a></div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT authoring helper — not legal/regulatory compliance certification. Always verify final SDS &amp; GHS classifications with a qualified EHS/regulatory professional. Not affiliated with OSHA, the UN, ECHA or any standards body.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+</body>
+</html>
