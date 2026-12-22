@@ -6,6 +6,15 @@
   var D = window.GHS_DATA;
   var E = window.SDS_ENGINE;
 
+  /* GA4 event helper — Consent Mode v2 default is set in <head>; gtag drops
+   * storage (cookieless) until the visitor accepts in the consent banner. */
+  function track(name, params) {
+    try {
+      if (typeof window.rltTrack === 'function') window.rltTrack(name, params || {});
+      else if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) { /* analytics must never break the tool */ }
+  }
+
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -1207,6 +1216,7 @@
       var fn = 'sdsorbit-sds-draft-' + slug(state.product.productName) + '.pdf';
       downloadBytes(bytes, fn, 'application/pdf');
       toast('SDS DRAFT PDF downloaded (' + Math.round(bytes.length / 1024) + ' KB) — generated in your browser.');
+      track('pdf_export', { kind: 'sds', pro: isPro() });
       window.dispatchEvent(new CustomEvent('sdsorbit:pdf', { detail: { kind: 'sds', bytes: bytes.length } }));
     } catch (e) {
       console.error(e);
@@ -1224,6 +1234,7 @@
       var fn = 'sdsorbit-ghs-label-' + slug(state.product.productName) + '-' + state.label.preset + '.pdf';
       downloadBytes(bytes, fn, 'application/pdf');
       toast('GHS label PDF downloaded — generated in your browser.');
+      track('pdf_export', { kind: 'ghs_label', pro: isPro() });
       window.dispatchEvent(new CustomEvent('sdsorbit:pdf', { detail: { kind: 'label', bytes: bytes.length } }));
     } catch (e) {
       console.error(e);
@@ -1445,7 +1456,7 @@
   }
   function setProLogoFromFile(file) {
     if (!file) return;
-    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); if (window.SDSPro) window.SDSPro.openModal(); return; }
+    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); track('pro_gate_click', { feature: 'logo' }); if (window.SDSPro) window.SDSPro.openModal(); return; }
     if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast('Use a PNG or JPG logo under 1 MB.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
@@ -1499,6 +1510,7 @@
     var list = readProducts();
     if (!isPro() && list.length >= 1) {
       toast('Free saves 1 product slot. Unlock Pro for unlimited products and batch ZIP export.');
+      track('pro_gate_click', { feature: 'product_library' });
       if (window.SDSPro) window.SDSPro.openModal();
       return;
     }
@@ -1530,6 +1542,7 @@
   async function buildProductBatchZip() {
     if (!isPro()) {
       toast('Batch ZIP export is a Pro feature. Activate a license to use it.');
+      track('pro_gate_click', { feature: 'batch_zip' });
       if (window.SDSPro) window.SDSPro.openModal();
       return;
     }
@@ -1560,6 +1573,7 @@
       entries.push({ name: 'manifest.txt', data: new TextEncoder().encode(note) });
       var zipBytes = await buildZip(entries);
       downloadBytes(zipBytes, 'sdsorbit-products.zip', 'application/zip');
+      track('pdf_export', { kind: 'batch_zip', pro: true });
       toast('Product library ZIP downloaded — ' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '.');
     } catch (err) {
       console.error(err);
@@ -1613,7 +1627,7 @@
     });
     if ($('#proBatchZipBtn')) $('#proBatchZipBtn').addEventListener('click', buildProductBatchZip);
     if ($('#proLogoBtn')) $('#proLogoBtn').addEventListener('click', function () {
-      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); if (window.SDSPro) window.SDSPro.openModal(); return; }
+      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); track('pro_gate_click', { feature: 'logo' }); if (window.SDSPro) window.SDSPro.openModal(); return; }
       $('#proLogoInput').click();
     });
     if ($('#proLogoInput')) $('#proLogoInput').addEventListener('change', function (e) {

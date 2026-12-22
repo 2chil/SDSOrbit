@@ -3,15 +3,38 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('sdsorbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-BE0RJ8F6ZD');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE0RJ8F6ZD"></script>
 <title>Privacy Policy — SDSOrbit</title>
-<meta name="description" content="SDSOrbit privacy policy: formulas, ingredients, supplier details and PDFs stay in your browser. No upload, no account, no analytics; optional autosave uses local storage only." />
+<meta name="description" content="SDSOrbit privacy policy: formulas, ingredients, supplier details and PDFs stay in your browser. No upload, no account; optional Google Analytics 4 only after you accept cookies." />
 <link rel="canonical" href="https://sdsorbit.runlocaltools.com/privacy.html" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0a0c12" />
 <meta property="og:site_name" content="SDSOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SDSOrbit Privacy Policy" />
-<meta property="og:description" content="Your formula never leaves your browser. No upload, no account, no analytics." />
+<meta property="og:description" content="Your formula never leaves your browser. No upload, no account; optional Google Analytics 4 only after consent." />
 <meta property="og:url" content="https://sdsorbit.runlocaltools.com/privacy.html" />
 <meta property="og:image" content="https://sdsorbit.runlocaltools.com/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +67,7 @@
     <p class="muted">Last updated: 23 December 2026</p>
 
     <div class="prose-card" style="margin:14px 0 22px">
-      <strong>Short version:</strong> SDSOrbit processes your formulation and SDS data entirely inside your browser. Product details, ingredient names, CAS numbers, concentrations, supplier information and label text are never sent to us or to anyone else. There are no accounts, no analytics scripts, no advertisements and no third-party requests.
+      <strong>Short version:</strong> SDSOrbit processes your formulation and SDS data entirely inside your browser. Product details, ingredient names, CAS numbers, concentrations, supplier information and label text are never sent to us or to anyone else. There are no accounts and no advertising. With your consent we use Google Analytics 4 to count page visits and anonymous button clicks (denied by default — see <a href="#cookies">Cookies, analytics and Consent Mode v2</a>).
     </div>
 
     <h2>What we do not collect</h2>
@@ -52,7 +75,7 @@
       <li>Formulation content — ingredient names, CAS/EC numbers, concentrations, trade-secret (CBI) selections, ATE values and hazard tags.</li>
       <li>Product and supplier details — product names, addresses, telephone numbers, email addresses, websites and emergency contacts.</li>
       <li>Section text, GHS label text, lot numbers or anything typed into the editor.</li>
-      <li>Account details — SDSOrbit has no sign-up, login or payment flow in this version.</li>
+      <li>Account details — SDSOrbit has no sign-up or login. Pro licenses are sold by Gumroad (the license key is verified directly with Gumroad's API, never sent to us).</li>
       <li>Uploaded files — the JSON loader reads a local file with the browser's FileReader; the file is never transmitted.</li>
     </ul>
 
@@ -62,7 +85,12 @@
     <h2>Local storage on your device</h2>
     <p>With <strong>Autosave in this browser</strong> turned on (default), the current draft is stored in your browser's <code>localStorage</code> under the key <code>sdsorbit_draft_v1</code> so you can continue after a reload. If you use the Pro product library, saved products are kept under <code>sdsorbit_products_v1</code>, a Pro company logo under <code>sdsorbit_brand_v1</code>, and an activated Pro license under <code>sdsorbit_pro_license</code> (license key, the email on the Gumroad purchase and activation times). These values stay on your device and are never uploaded. Turn the checkbox off or press <strong>Clear</strong> to remove it; clearing your browser's site data also removes it.</p>
     <p>One network request exists only for Pro license activation: when you click <strong>Activate license</strong> (or when an activated license is re-checked once every 7 days), your browser sends the license key and SDSOrbit's product ID to Gumroad's license API at <code>https://api.gumroad.com/v2/licenses/verify</code>. Nothing about your product, formula or drafts is sent. Pro licenses are sold by Gumroad, which processes the purchase under its own privacy policy.</p>
-    <p>No cookies are set by SDSOrbit.</p>
+    <p>No cookies of its own are set by SDSOrbit. Optional Google Analytics cookies are used only after you accept them — see <a href="#cookies">Cookies, analytics and Consent Mode v2</a>.</p>
+
+    <h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+    <p>SDSOrbit uses <strong>Google Analytics 4</strong> (measurement ID <code>G-BE0RJ8F6ZD</code>) to understand how many people visit the pages and which buttons are used. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). The Google tag loads in cookieless consent-denied mode: until you press <strong>Accept</strong> in the cookie banner, no analytics cookies are stored and no persistent identifiers are used for you.</p>
+    <p>If you accept, Google Analytics sets first-party cookies (<code>_ga</code>, <code>_ga_*</code>) and records page views and a small set of anonymous events — <code>pdf_export</code>, <code>pro_gate_click</code>, <code>pro_buy_click</code> and <code>pro_activate</code> — with non-sensitive parameters such as the tool name, the document kind, the Pro feature name and the activation result. Your product names, formulation, ingredient names, CAS numbers, concentrations, supplier details, GHS text, license key and email are never sent to Google; the analytics tag cannot read the editor's data.</p>
+    <p>Your choice is stored in your browser's <code>localStorage</code> under <code>sdsorbit_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
     <h2>PDFs and JSON backups</h2>
     <p>The SDS DRAFT PDF, the GHS label PDF and the JSON backup are generated in your browser and downloaded directly. They are never transmitted to us. Where you store or share those files is up to you.</p>
@@ -71,7 +99,7 @@
     <p>The site is hosted on GitHub Pages. Like any web server, GitHub's hosting infrastructure may record standard request logs such as IP address, browser user-agent, requested file path and timestamp for security and operational purposes. SDSOrbit does not have access to, use or combine those logs, and they never contain your formulation data.</p>
 
     <h2>Third-party services</h2>
-    <p>None. The page loads only files from this site (HTML, CSS, JavaScript, SVG and the bundled pdf-lib library). There are no analytics, advertising, font or CDN requests.</p>
+    <p>Apart from the consented Google Analytics 4 tag described above, the page loads only files from this site (HTML, CSS, JavaScript, SVG and the bundled pdf-lib library) and calls Gumroad's license API (<code>https://api.gumroad.com/v2/licenses/verify</code>) only when you activate or re-check a Pro license key. There are no advertising, font or CDN requests. When you accept analytics cookies your browser loads <code>googletagmanager.com/gtag/js</code> and may send measurement requests to <code>*.google-analytics.com</code>.</p>
 
     <h2>Children's privacy</h2>
     <p>SDSOrbit is a business document tool and is not directed at children under 13. The tool does not knowingly collect any personal information.</p>
@@ -104,5 +132,6 @@
     <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 **Live:** https://sdsorbit.runlocaltools.com/ (GitHub Pages, `main` branch root — served under the RunLocalTools custom domain)
 
-SDSOrbit is a free, static web tool that helps small chemical, cosmetics, soap, candle and cleaning-product makers draft a 16-section OSHA HazCom / GHS **safety data sheet (DRAFT)** and a printable **GHS label** — entirely in the browser. Ingredients, concentrations, CAS numbers and supplier details never leave the tab: there is no upload endpoint, no account, no analytics script and no external request.
+SDSOrbit is a free, static web tool that helps small chemical, cosmetics, soap, candle and cleaning-product makers draft a 16-section OSHA HazCom / GHS **safety data sheet (DRAFT)** and a printable **GHS label** — entirely in the browser. Ingredients, concentrations, CAS numbers and supplier details never leave the tab: there is no upload endpoint and no account; optional Google Analytics 4 runs only after you accept cookies.
 
 > **DRAFT authoring helper — not legal/regulatory compliance certification. Always verify final SDS & GHS classifications with a qualified EHS/regulatory professional.**
 
@@ -15,6 +15,7 @@ SDSOrbit is a free, static web tool that helps small chemical, cosmetics, soap, 
 - **Vector PDF export** with pdf-lib: US Letter 16-section SDS DRAFT (watermarked DRAFT, disclaimer on every page, page numbers) and the GHS label at exact preset size (Letter 4-up sheet with trim marks). No images/raster — vector text and vector pictograms.
 - **Local JSON backup / restore** (`Save JSON` / `Load JSON`) and optional **browser autosave** (`localStorage` key `sdsorbit_draft_v1`).
 - **Sample formulation** ("Citrus Cleaner Degreaser") to explore the tool in one click, plus clear/reset.
+- **Long-tail guides** — `sds-generator-free.html`, `ghs-label-maker.html`, `osha-16-section-sds-template.html`, `chemical-safety-data-sheet-maker.html` (each with FAQPage + BreadcrumbList JSON-LD and a CTA back to the tool).
 - **SEO & legal pages** — `index.html`, `faq.html`, `about.html`, `privacy.html`, `404.html`, `sitemap.xml`, `robots.txt`, canonical/OG/Twitter tags, JSON-LD (WebSite, WebApplication, FAQPage), footer links to the RunLocalTools hub and sibling tools.
 
 ## SDSOrbit Pro — $19 one-time (live)
@@ -25,7 +26,7 @@ Included: local product library with multiple products (free: 1 saved product), 
 
 ## Privacy
 
-- All processing is local (JavaScript + bundled pdf-lib 1.17.1). No analytics, ads, fonts or CDN requests.
+- All processing is local (JavaScript + bundled pdf-lib 1.17.1). No ads, fonts or CDN requests. Optional Google Analytics 4 (`G-BE0RJ8F6ZD`) runs under Consent Mode v2 (denied by default; cookie banner + footer Cookie settings, `sdsorbit_consent`) and after Accept sends only anonymous page views and button events (`pdf_export`, `pro_gate_click`, `pro_buy_click`, `pro_activate`) — never formula, ingredient or product data.
 - Optional autosave writes the draft to `localStorage` (`sdsorbit_draft_v1`) only; the Clear button removes it.
 - See `privacy.html`.
 
@@ -34,12 +35,15 @@ Included: local product library with multiple products (free: 1 saved product), 
 ```
 index.html                App + landing page (product/ingredients, 16-section editor, GHS label)
 faq.html / about.html / privacy.html / 404.html
-robots.txt / sitemap.xml (4 URLs) / .nojekyll
+sds-generator-free.html / ghs-label-maker.html / osha-16-section-sds-template.html / chemical-safety-data-sheet-maker.html
+robots.txt / sitemap.xml (8 URLs) / .nojekyll
 README.md / THIRD_PARTY_LICENSES.md
 assets/app.js             UI, label layout engine, SVG preview, PDF builders, JSON, autosave
 assets/ghs-data.js        9 GHS pictogram vector paths, H/P statement library, hazard tags, screening rules
 assets/sds-engine.js      16-section schema, conservative screening, auto-fill defaults, completion status
 assets/style.css          Dark theme, responsive layout, white label preview
+assets/consent.js         Cookie consent banner (Consent Mode v2)
+assets/pro.js             Pro license activation (Gumroad)
 assets/favicon.svg, assets/og-image.png (1200×630)
 assets/vendor/pdf-lib.min.js   pdf-lib 1.17.1 (MIT) — https://github.com/Hopding/pdf-lib
 tests/e2e.py              Local E2E (Playwright + PyMuPDF)

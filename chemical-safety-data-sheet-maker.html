@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('sdsorbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-BE0RJ8F6ZD');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE0RJ8F6ZD"></script>
+<title>Chemical Safety Data Sheet Maker — Draft an SDS Without Uploading Your Formula | SDSOrbit</title>
+<meta name="description" content="A browser-local chemical safety data sheet maker for small makers: build a 16-section SDS draft, screen GHS hazards from your ingredient rows and export vector PDF and JSON backup — no upload, no account." />
+<link rel="canonical" href="https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0c12" />
+<meta property="og:site_name" content="SDSOrbit" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Chemical Safety Data Sheet Maker — Draft an SDS Without Uploading Your Formula | SDSOrbit" />
+<meta property="og:description" content="A browser-local chemical safety data sheet maker for small makers: build a 16-section SDS draft, screen GHS hazards from your ingredient rows and export vector PDF and JSON backup — no upload, no account." />
+<meta property="og:url" content="https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html" />
+<meta property="og:image" content="https://sdsorbit.runlocaltools.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SDSOrbit — local 16-section SDS draft writer and GHS label maker" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chemical Safety Data Sheet Maker — Draft an SDS Without Uploading Your Formula | SDSOrbit" />
+<meta name="twitter:description" content="A browser-local chemical safety data sheet maker for small makers: build a 16-section SDS draft, screen GHS hazards from your ingredient rows and export vector PDF and JSON backup — no upload, no account." />
+<meta name="twitter:image" content="https://sdsorbit.runlocaltools.com/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Chemical Safety Data Sheet Maker — Draft an SDS Without Uploading Your Formula | SDSOrbit",
+      "url": "https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html",
+      "description": "A browser-local chemical safety data sheet maker for small makers: build a 16-section SDS draft, screen GHS hazards from your ingredient rows and export vector PDF and JSON backup — no upload, no account.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SDSOrbit",
+        "url": "https://sdsorbit.runlocaltools.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "SDSOrbit",
+        "applicationCategory": "BusinessApplication"
+      },
+      "breadcrumb": {
+        "@id": "https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SDSOrbit",
+          "item": "https://sdsorbit.runlocaltools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Chemical safety data sheet maker",
+          "item": "https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdsorbit.runlocaltools.com/chemical-safety-data-sheet-maker.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a chemical safety data sheet maker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a tool that helps you write the 16-section Safety Data Sheet for a chemical product — with sections for identification, hazards, composition, first aid, fire-fighting, handling, exposure controls, properties, stability, toxicology and so on — and export it as a document. SDSOrbit does this entirely in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my formula uploaded when I use SDSOrbit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ingredients, concentrations, CAS numbers and product details stay in your browser tab. There is no upload endpoint and no account. With Autosave on, the current draft is kept in this browser’s localStorage only, and you can clear it at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the GHS screening work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For each ingredient you enter a concentration and tick the hazard classes from its SDS or label. SDSOrbit totals the relevant concentrations and applies simplified, conservative mixture cut-offs (such as 60% for flammable liquid Category 2, 10% for skin/eye irritation, 25% for aquatic hazards and the ATE mixture formula for acute toxicity) to propose a signal word, pictograms and H/P statements. Treat it as a screening aid, not the full regulatory algorithm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I manage several products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The free tool handles one product draft at a time (autosaved locally, plus JSON backup). SDSOrbit Pro ($19 one-time) adds a local product library with multiple products and a batch ZIP export with each product’s SDS PDF, GHS label PDF and JSON backup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SDSOrbit replace a regulatory consultant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a DRAFT authoring helper. The final SDS, classification and label must be accurate and verified — usually with a qualified EHS or regulatory professional — before you ship the product or post the sheet for workers."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SDSOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L96 50 L50 96 L4 50 Z" fill="#ffffff" stroke="#d0021b" stroke-width="7" stroke-linejoin="round"/><path d="M44 22 H56 L53.5 55 H46.5 Z" fill="#111"/><circle cx="50" cy="67" r="6.5" fill="#111"/></svg></span>
+      SDS<em>Orbit</em>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to SDSOrbit</a>
+<h1>Chemical safety data sheet maker — keep your formula on your device</h1>
+    <p class="doc-lead">If you make soap, candles, cleaners, cosmetics or other mixtures, your formula is your business. Most SDS tools ask you to upload it to a cloud account. SDSOrbit is a browser-local chemical safety data sheet maker: you build a 16-section SDS DRAFT and a GHS label in the tab, export a vector PDF and JSON backup, and nothing leaves your device.</p>
+    <p style="margin-top:16px"><a class="btn-primary" href="index.html#tool">Open the chemical safety data sheet maker</a> <a class="btn-secondary" href="sds-generator-free.html">Free SDS generator guide</a></p>
+
+    <h2>What a chemical safety data sheet is</h2>
+    <p>A Safety Data Sheet is the standard document — 16 sections under the UN GHS and OSHA HazCom — that describes a chemical product: what it is, what hazards it presents, how to handle and store it, and what to do in an emergency. Suppliers and manufacturers send it with the product; employers keep it for workers. In the United States the format is set by OSHA’s Hazard Communication Standard (29 CFR 1910.1200(g), Appendix D); the same 16 sections are used in most GHS countries.</p>
+
+    <h2>Why a local maker matters for a small producer</h2>
+    <ul>
+      <li><strong>Your formula is a trade secret.</strong> Ingredients and exact percentages (CBI) are the value of your product. SDSOrbit never uploads them — there is no server endpoint and no account.</li>
+      <li><strong>Supplier data stays private too.</strong> The hazard classes and CAS numbers you copy from your suppliers’ sheets are just as sensitive.</li>
+      <li><strong>Work offline.</strong> Once the page is loaded, writing, screening, saving JSON and building PDFs all happen locally in JavaScript with pdf-lib.</li>
+      <li><strong>You control the files.</strong> Autosave keeps the current draft in this browser’s localStorage only, and the Clear button removes it. JSON backups are plain files on your device.</li>
+    </ul>
+
+    <h2>What you need before you start</h2>
+    <ul>
+      <li>The product identity, suggested use and supplier contact details (for Section 1 and the label).</li>
+      <li>Each ingredient’s chemical name, CAS (and EC) number, concentration range and whether it is a trade secret (CBI).</li>
+      <li>The hazard classes declared on each component’s SDS or label, so the screening can propose a signal word, pictograms and H/P statements.</li>
+      <li>Physical and chemical properties, exposure limits, toxicology and transport/regulatory data from your tests or supplier SDSs.</li>
+      <li>Your emergency phone number and any first-aid, fire-fighting, handling, storage and disposal instructions specific to the product.</li>
+    </ul>
+
+    <h2>From ingredient rows to a structured draft</h2>
+    <p>Add one row per ingredient: name, CAS, % w/w, CBI flag and the hazard tags you tick. SDSOrbit adds up the relevant concentrations and applies simplified, conservative mixture cut-offs — for example 60% for flammable liquid Category 2, 10% for skin/eye irritation, 25% for aquatic hazards and the ATE mixture formula for acute toxicity — to propose a signal word, pictograms and H/P statements. That result fills a starting point for Section 2 and the GHS label; you review and edit it, then complete the 16-section editor.</p>
+
+    <h2>Export and share</h2>
+    <ul>
+      <li><strong>SDS DRAFT PDF</strong> — Letter-size, vector text, generated with pdf-lib in the tab (no watermark).</li>
+      <li><strong>GHS label PDF</strong> — 4×6 in, 2×4 in, 4×2 in or a Letter 4-up sheet, with all nine pictograms.</li>
+      <li><strong>JSON backup</strong> — save the full product, ingredients, sections and label settings; load it back later or in another browser.</li>
+      <li><strong>Pro ($19 one-time)</strong> — a local product library with multiple products, batch ZIP export of every product’s SDS PDF + label PDF + JSON, and a company logo on the SDS header and label.</li>
+    </ul>
+
+    <h2>The limits — be honest about them</h2>
+    <p>SDSOrbit is a DRAFT authoring helper, not a legal or regulatory compliance certification. The hazard screening is a conservative proposal, not the complete GHS classification algorithm. You are responsible for the accuracy of the data and for verifying the final SDS and GHS classification with a qualified EHS or regulatory professional. SDSOrbit is not affiliated with OSHA, the UN, ECHA or any standards body.</p><p style="margin-top:22px"><a class="btn-primary" href="index.html#tool">Open the free SDS &amp; GHS label tool</a> <a class="btn-secondary" href="index.html#label">GHS label maker</a></p>
+<p style="margin-top:22px"><a class="btn-primary" href="index.html#tool">Open the free SDS &amp; GHS label tool</a> <a class="btn-secondary" href="index.html#how">How it works</a></p>
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq-list">
+<details open><summary>What is a chemical safety data sheet maker?</summary><p>It is a tool that helps you write the 16-section Safety Data Sheet for a chemical product — with sections for identification, hazards, composition, first aid, fire-fighting, handling, exposure controls, properties, stability, toxicology and so on — and export it as a document. SDSOrbit does this entirely in your browser.</p></details>
+<details><summary>Is my formula uploaded when I use SDSOrbit?</summary><p>No. Ingredients, concentrations, CAS numbers and product details stay in your browser tab. There is no upload endpoint and no account. With Autosave on, the current draft is kept in this browser’s localStorage only, and you can clear it at any time.</p></details>
+<details><summary>How does the GHS screening work?</summary><p>For each ingredient you enter a concentration and tick the hazard classes from its SDS or label. SDSOrbit totals the relevant concentrations and applies simplified, conservative mixture cut-offs (such as 60% for flammable liquid Category 2, 10% for skin/eye irritation, 25% for aquatic hazards and the ATE mixture formula for acute toxicity) to propose a signal word, pictograms and H/P statements. Treat it as a screening aid, not the full regulatory algorithm.</p></details>
+<details><summary>Can I manage several products?</summary><p>The free tool handles one product draft at a time (autosaved locally, plus JSON backup). SDSOrbit Pro ($19 one-time) adds a local product library with multiple products and a batch ZIP export with each product’s SDS PDF, GHS label PDF and JSON backup.</p></details>
+<details><summary>Does SDSOrbit replace a regulatory consultant?</summary><p>No. It is a DRAFT authoring helper. The final SDS, classification and label must be accurate and verified — usually with a qualified EHS or regulatory professional — before you ship the product or post the sheet for workers.</p></details>
+</div>
+<p class="small">Related: <a href="sds-generator-free.html">Free SDS generator</a> · <a href="ghs-label-maker.html">GHS label maker</a> · <a href="osha-16-section-sds-template.html">OSHA 16-section SDS template</a> · <a href="index.html#tool">Open the tool</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>SDSOrbit</strong> · Free local 16-section SDS DRAFT writer &amp; GHS label generator — 100% in your browser.</div>
+    <div class="footer-links"><a href="index.html#tool">Open the tool</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://runlocaltools.com/">RunLocalTools</a></div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT authoring helper — not legal/regulatory compliance certification. Always verify final SDS &amp; GHS classifications with a qualified EHS/regulatory professional. Not affiliated with OSHA, the UN, ECHA or any standards body.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+<script src="assets/consent.js" defer></script>
+</body>
+</html>

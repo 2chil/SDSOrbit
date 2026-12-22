@@ -152,14 +152,16 @@ def static_checks(base):
         check(pg + " hub footer", "https://runlocaltools.com/" in h)
     st, priv = http_get(base + "/privacy.html")
     priv = priv.decode("utf-8")
-    check("privacy: no analytics claim / localStorage doc", "sdsorbit_draft_v1" in priv and "no analytics" in priv.lower())
+    check("privacy: consent GA4 section + localStorage doc", "sdsorbit_draft_v1" in priv and 'id="cookies"' in priv and "Consent Mode v2" in priv and "G-BE0RJ8F6ZD" in priv and "sdsorbit_consent" in priv)
 
     st, sm = http_get(base + "/sitemap.xml")
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall(".//s:loc", ns)]
-    check("sitemap 4 URLs", len(locs) == 4, locs)
-    for u in [CANONICAL, CANONICAL + "faq.html", CANONICAL + "about.html", CANONICAL + "privacy.html"]:
+    check("sitemap 8 URLs", len(locs) == 8, locs)
+    for u in [CANONICAL, CANONICAL + "faq.html", CANONICAL + "about.html", CANONICAL + "privacy.html",
+              CANONICAL + "sds-generator-free.html", CANONICAL + "ghs-label-maker.html",
+              CANONICAL + "osha-16-section-sds-template.html", CANONICAL + "chemical-safety-data-sheet-maker.html"]:
         check("sitemap includes " + u, u in locs)
 
     st, rb = http_get(base + "/robots.txt")
@@ -545,12 +547,14 @@ async def local_flow(browser, base):
     # --- network audit ---------------------------------------------------------
     check("network: zero page errors", len(audit["page_errors"]) == 0, audit["page_errors"][:3])
     check("network: zero console errors", len(audit["console_errors"]) == 0, audit["console_errors"][:3])
-    check("network: zero failed responses", len(audit["failed"]) == 0, audit["failed"][:3])
+    def _ga(u):
+        return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
+    check("network: zero failed responses (non-GA)", len([f for f in audit["failed"] if not _ga(str(f))]) == 0, audit["failed"][:3])
     check("network: requests recorded", len(audit["requests"]) >= 6, len(audit["requests"]))
     check("network: all GET", all(r["method"] == "GET" for r in audit["requests"]), [r["method"] for r in audit["requests"] if r["method"] != "GET"][:5])
-    check("network: all localhost", all(r["url"].startswith(base) for r in audit["requests"]), [r["url"] for r in audit["requests"] if not r["url"].startswith(base)][:3])
+    check("network: all localhost or GA4 endpoints", all(r["url"].startswith(base) or _ga(r["url"]) for r in audit["requests"]), [r["url"] for r in audit["requests"] if not r["url"].startswith(base)][:3])
     check("network: no request bodies", all(not r["post"] for r in audit["requests"]))
-    check("network: external hosts zero", not any(("http" in r["url"] and not r["url"].startswith(base)) for r in audit["requests"]))
+    check("network: external hosts zero except GA4", not any(("http" in r["url"] and not r["url"].startswith(base) and not _ga(r["url"])) for r in audit["requests"]))
     cookies = await page.evaluate("document.cookie")
     check("no cookies set", cookies == "", cookies)
     await ctx.close()

@@ -84,6 +84,8 @@ async def main():
     check("redirect target is https sdsorbit.runlocaltools.com/", loc.rstrip("/") == BASE.rstrip("/"), loc)
 
     for p in ["", "faq.html", "about.html", "privacy.html", "robots.txt", "sitemap.xml",
+              "sds-generator-free.html", "ghs-label-maker.html", "osha-16-section-sds-template.html",
+              "chemical-safety-data-sheet-maker.html", "assets/consent.js",
               "assets/style.css", "assets/app.js", "assets/ghs-data.js", "assets/sds-engine.js",
               "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]:
         st, body, _ = fetch(BASE + p)
@@ -99,7 +101,8 @@ async def main():
     check("live index: JSON-LD WebApplication + FAQPage", "WebApplication" in [g.get("@type") for g in ld["@graph"]] and "FAQPage" in [g.get("@type") for g in ld["@graph"]])
     st, sm, _ = fetch(BASE + "sitemap.xml")
     sm = sm.decode()
-    for u in [BASE, BASE + "faq.html", BASE + "about.html", BASE + "privacy.html"]:
+    for u in [BASE, BASE + "faq.html", BASE + "about.html", BASE + "privacy.html", BASE + "sds-generator-free.html",
+              BASE + "ghs-label-maker.html", BASE + "osha-16-section-sds-template.html", BASE + "chemical-safety-data-sheet-maker.html"]:
         check("live sitemap URL: " + u, f"<loc>{u}</loc>" in sm)
 
     audit = {"requests": [], "page_errors": [], "console_errors": [], "failed": []}
@@ -209,10 +212,12 @@ async def main():
         # network audit
         check("live network: zero page errors", len(audit["page_errors"]) == 0, audit["page_errors"][:3])
         check("live network: zero console errors", len(audit["console_errors"]) == 0, audit["console_errors"][:3])
-        check("live network: zero failed responses", len(audit["failed"]) == 0, audit["failed"][:3])
+        def _ga(u):
+            return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
+        check("live network: zero failed responses (non-GA)", len([f for f in audit["failed"] if not _ga(str(f))]) == 0, audit["failed"][:3])
         check("live network: all GET", all(r["method"] == "GET" for r in audit["requests"]))
         hosts = sorted(set(re.sub(r"^https?://([^/]+).*$", r"\1", r["url"]) for r in audit["requests"]))
-        check("live network: only sdsorbit.runlocaltools.com", hosts == [HOST], hosts)
+        check("live network: only sdsorbit.runlocaltools.com + GA4", all(h == HOST or _ga(h) for h in hosts), hosts)
         check("live network: no request bodies", all(not r["post"] for r in audit["requests"]))
         check("live: no cookies", (await page.evaluate("document.cookie")) == "")
         await ctx.close()

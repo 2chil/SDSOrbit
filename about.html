@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('sdsorbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-BE0RJ8F6ZD');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE0RJ8F6ZD"></script>
 <title>About SDSOrbit — Local 16-Section SDS DRAFT &amp; GHS Label Tool</title>
 <meta name="description" content="Why SDSOrbit exists: a free, 100% browser-local helper for small manufacturers who need a 16-section SDS draft and GHS label without uploading their formula." />
 <link rel="canonical" href="https://sdsorbit.runlocaltools.com/about.html" />
@@ -62,7 +85,7 @@
     </ul>
 
     <h2>Privacy by architecture</h2>
-    <p>The site loads only its own static files (HTML, CSS, JavaScript and the bundled pdf-lib library). There are no analytics scripts, no advertisements, no third-party requests and no upload endpoint. The optional autosave keeps the draft in this browser's <code>localStorage</code> only.</p>
+    <p>The site loads only its own static files (HTML, CSS, JavaScript and the bundled pdf-lib library). There are no advertisements. With your consent, Google Analytics 4 counts page views and anonymous button clicks — never your formula or product data — and no upload endpoint exists. The optional autosave keeps the draft in this browser's <code>localStorage</code> only.</p>
 
     <h2>Part of RunLocalTools</h2>
     <p>SDSOrbit is one of the free, local-first browser tools at <a href="https://runlocaltools.com/">RunLocalTools</a> — alongside SnipBG, TextOrbit, SignLane, WaveOrbit, UpscaleNest, GridToSheet, Save Image As and InvoOrbit.</p>
@@ -94,5 +117,6 @@
     <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

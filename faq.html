@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('sdsorbit_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-BE0RJ8F6ZD');
+  window.rltTrack = window.rltTrack || function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE0RJ8F6ZD"></script>
 <title>FAQ — SDSOrbit: Local SDS DRAFT &amp; GHS Label Generator</title>
 <meta name="description" content="Answers about SDSOrbit: is it free, is the SDS legally compliant, how the GHS screening works, supported label sizes, JSON backups and the Pro $19 license." />
 <link rel="canonical" href="https://sdsorbit.runlocaltools.com/faq.html" />
@@ -24,7 +47,7 @@
   "url": "https://sdsorbit.runlocaltools.com/faq.html",
   "mainEntity": [
     {"@type":"Question","name":"Is SDSOrbit free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16-section SDS DRAFT editor, the GHS label generator, the vector PDF exports and JSON backups are free and unlimited. There is no account and no watermark registration."}},
-    {"@type":"Question","name":"Does SDSOrbit upload my formula?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files — no analytics, no ads, no external scripts."}},
+    {"@type":"Question","name":"Does SDSOrbit upload my formula?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files; with your consent, Google Analytics 4 counts page views and anonymous button clicks only. No ads, and nothing you type is sent."}},
     {"@type":"Question","name":"Is the generated SDS legally compliant?","acceptedAnswer":{"@type":"Answer","text":"No. SDSOrbit is a DRAFT authoring helper — not legal or regulatory compliance certification. Always verify final SDS and GHS classifications with a qualified EHS or regulatory professional before issuing a document."}},
     {"@type":"Question","name":"Which SDS format does SDSOrbit follow?","acceptedAnswer":{"@type":"Answer","text":"The 16-section order of OSHA HazCom 2012 (29 CFR 1910.1200(g), Appendix D): Identification; Hazard(s) identification; Composition/information on ingredients; First-aid measures; Fire-fighting measures; Accidental release measures; Handling and storage; Exposure controls/personal protection; Physical and chemical properties; Stability and reactivity; Toxicological information; Ecological information; Disposal considerations; Transport information; Regulatory information; Other information."}},
     {"@type":"Question","name":"How does the conservative hazard screening work?","acceptedAnswer":{"@type":"Answer","text":"You enter each ingredient's concentration (% w/w) and tick the hazard classes declared on the component's SDS or label. SDSOrbit sums the relevant concentrations and compares them with simplified conservative cut-offs: flammable liquid Cat 1 ≥95%, Cat 2 ≥60%, Cat 3 ≥25%, Cat 4 ≥10%; skin corrosion ≥5%; skin/eye irritation ≥10%; eye damage ≥3%; carcinogen/mutagen/reproductive ≥0.1% or ≥1%; STOT and aspiration ≥10%; aquatic ≥25%; corrosive to metals ≥25%; oxidising liquid ≥50%; and the ATE mixture formula for acute toxicity. Every result shows the basis it was derived from."}},
@@ -67,7 +90,7 @@
 
     <div class="faq-list">
       <details open><summary>Is SDSOrbit free?</summary><p>Yes. The 16-section SDS DRAFT editor, the GHS label generator, the vector PDF exports and JSON backups are free and unlimited. There is no account and no watermark registration.</p></details>
-      <details><summary>Does SDSOrbit upload my formula?</summary><p>No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files — no analytics, no ads, no external scripts.</p></details>
+      <details><summary>Does SDSOrbit upload my formula?</summary><p>No. All processing happens in your browser tab with JavaScript and pdf-lib. Ingredients, concentrations and supplier details are never sent to a server. The site loads only its own static files; with your consent, Google Analytics 4 counts page views and anonymous button clicks only. No ads, and nothing you type is sent.</p></details>
       <details><summary>Is the generated SDS legally compliant?</summary><p>No. SDSOrbit is a DRAFT authoring helper — not legal or regulatory compliance certification. Always verify final SDS and GHS classifications with a qualified EHS or regulatory professional before issuing a document.</p></details>
       <details><summary>Which SDS format does SDSOrbit follow?</summary><p>The 16-section order of OSHA HazCom 2012 (29 CFR 1910.1200(g), Appendix D): Identification; Hazard(s) identification; Composition/information on ingredients; First-aid measures; Fire-fighting measures; Accidental release measures; Handling and storage; Exposure controls/personal protection; Physical and chemical properties; Stability and reactivity; Toxicological information; Ecological information; Disposal considerations; Transport information; Regulatory information; Other information.</p></details>
       <details><summary>How does the conservative hazard screening work?</summary>
@@ -114,5 +137,6 @@
     <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
