@@ -42,7 +42,8 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
       "offers": [
-        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" }
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+        { "@type": "Offer", "name": "SDSOrbit Pro — Lifetime License", "price": "19", "priceCurrency": "USD", "url": "https://2chil.gumroad.com/l/sdsorbit-pro" }
       ],
       "featureList": [
         "16-section OSHA HazCom / GHS safety data sheet DRAFT editor with completion progress",
@@ -51,6 +52,7 @@
         "GHS warning label generator with 9 built-in vector pictograms and size presets (4×6 in, 2×4 in, 4×2 in, Letter 4-up)",
         "Vector PDF export for both the 16-section SDS DRAFT and the GHS label (pdf-lib)",
         "Local JSON backup and restore plus optional browser autosave",
+        "Pro ($19 one-time): multiple products in a local product library with batch ZIP export (SDS PDF + label PDF + JSON) and a custom company logo on the SDS and GHS label",
         "100% browser-local processing: no upload, no account, no server storage"
       ]
     },
@@ -90,8 +92,8 @@
         },
         {
           "@type": "Question",
-          "name": "What will SDSOrbit Pro include?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Pro is planned as a one-time $19 lifetime license: multiple products with batch ZIP export, a custom company logo on the SDS and label, multilingual label templates (English, Spanish, French) and revision history. It is not on sale yet." }
+          "name": "What is SDSOrbit Pro and how much does it cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SDSOrbit Pro is an optional one-time $19 lifetime license. It adds a local product library with multiple products, batch ZIP export (each product's 16-section SDS PDF, GHS label PDF and JSON backup in one ZIP) and a custom company logo on the SDS header and the GHS label. The free tool stays free. After buying on Gumroad at 2chil.gumroad.com/l/sdsorbit-pro you receive a license key by email and on your receipt; open the Pro section and paste it to unlock Pro in that browser." }
         }
       ]
     }
@@ -180,6 +182,33 @@
         <p class="card-sub">Derived live from the ingredient rows above. Signal word, pictograms and H/P statements feed Section 2 and the GHS label.</p>
         <div id="screening"></div>
       </div>
+
+      <div class="card" id="proLibraryBlock">
+        <h2>Product library <span class="pro-tag">Pro</span></h2>
+        <p class="card-sub">Save the current product (details, ingredients, sections and label settings) in this browser and switch between products. Free saves 1 product; Pro unlocks unlimited products and batch ZIP export.</p>
+        <div class="pro-row">
+          <label class="full"><span>Saved product name</span><input id="proProductName" type="text" autocomplete="off" placeholder="e.g. Citrus Cleaner Concentrate" /></label>
+          <button type="button" class="btn-secondary btn-sm" id="proSaveProductBtn">Save current product</button>
+          <button type="button" class="btn-primary btn-sm" id="proBatchZipBtn">Download all products ZIP</button>
+        </div>
+        <p class="muted small" id="proLibraryHint">Free saves 1 product slot. Pro unlocks unlimited products and batch ZIP export.</p>
+        <div id="proProductList"></div>
+        <p class="muted small" id="proProductEmpty" hidden>No saved products yet.</p>
+        <p class="muted small" id="proBatchHint">The batch ZIP contains every saved product's SDS PDF, GHS label PDF and JSON backup.</p>
+      </div>
+
+      <div class="card" id="proBrandBlock">
+        <div class="block-head" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+          <h2 style="margin:0">Company logo <span class="pro-tag">Pro</span></h2>
+          <div class="tool-actions">
+            <input type="file" id="proLogoInput" accept="image/png,image/jpeg" hidden />
+            <button type="button" class="btn-secondary btn-sm" id="proLogoBtn">Upload logo</button>
+            <button type="button" class="btn-ghost btn-sm" id="proLogoClearBtn">Remove</button>
+          </div>
+        </div>
+        <p class="muted small" id="proLogoHint">Upload a PNG or JPG logo (max 1 MB) to draw it on the SDS header and the GHS label.</p>
+        <img id="proLogoPreview" class="pro-logo-preview" alt="Company logo preview" hidden />
+      </div>
     </section>
 
     <!-- ============ STEP 2 ============ -->
@@ -250,19 +279,22 @@
 
   <!-- ============ PRO ============ -->
   <section class="section container" id="pro">
-    <div class="pro-card">
-      <span class="planned-badge">Planned — not on sale yet</span>
-      <h2 style="margin:12px 0 6px">SDSOrbit Pro — $19 one-time (planned)</h2>
-      <p style="margin:0;color:var(--text-2);max-width:820px">The free tool stays free: the 16-section DRAFT, GHS label and PDF export are all live today. Pro is planned as a one-time $19 lifetime license for teams that author several products:</p>
+    <div class="pro-card" id="proBox">
+      <span class="pro-pill">Pro — $19 one-time · Lifetime license</span>
+      <h2 style="margin:12px 0 6px">SDSOrbit Pro — $19 one-time</h2>
+      <p style="margin:0;color:var(--text-2);max-width:820px">The free tool stays free: the 16-section DRAFT, GHS label and PDF export are all live today. Pro is a one-time $19 lifetime license for teams that author several products:</p>
       <ul class="pro-list">
-        <li>Multiple products with batch ZIP export</li>
-        <li>Custom company logo on the SDS and GHS label</li>
-        <li>Multilingual label templates (English · Spanish · French)</li>
-        <li>Revision history and version comparison</li>
-        <li>Unlimited saved components in a local ingredient library</li>
-        <li>Priority feature requests</li>
+        <li><strong>Multiple products in a local product library</strong> — save unlimited products and load them in one click (free: 1 saved product)</li>
+        <li><strong>Batch ZIP export</strong> — the 16-section SDS PDF, the GHS label PDF and a JSON backup for every saved product in one ZIP</li>
+        <li><strong>Custom company logo</strong> on the SDS header and the GHS label</li>
+        <li>Priority email support</li>
       </ul>
-      <p class="muted small" style="margin-top:12px">No payment link is live during the MVP. The DRAFT notice and the 100% local processing stay in every tier.</p>
+      <div class="pro-buy" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;">
+        <a class="btn-primary" id="proBuyBtn" href="https://2chil.gumroad.com/l/sdsorbit-pro" target="_blank" rel="noopener">Buy SDSOrbit Pro — $19</a>
+        <button type="button" class="btn-secondary" id="proActivateBtn">Already bought? Activate license</button>
+        <div class="pro-state" id="proState"><span class="pro-state-dot" aria-hidden="true"></span><span id="proStateText">Pro is not active on this browser yet.</span></div>
+      </div>
+      <p class="muted small" style="margin-top:12px">Checkout is handled by Gumroad. License keys are verified with Gumroad's license API — your formula and drafts are never sent anywhere. The DRAFT notice and the 100% local processing stay in every tier.</p>
     </div>
   </section>
 
@@ -276,7 +308,7 @@
       <details><summary>How does the GHS hazard screening work?</summary><p>For each ingredient you enter a concentration and tick the hazard classes declared on the component's SDS or label. SDSOrbit adds up the relevant concentrations and applies simplified, conservative mixture cut-offs (for example 60% for flammable liquid Category 2, 10% for skin/eye irritation, 25% for aquatic hazards and the ATE mixture formula for acute toxicity) to propose a signal word, pictograms and H/P statements. It is a screening aid, not the full regulatory algorithm.</p></details>
       <details><summary>What GHS label sizes are supported?</summary><p>Four presets: 4×6 in portrait, 2×4 in small container, 4×2 in wide, and a Letter 4-up sheet (four 4×2 in labels). All nine GHS pictograms are built in as vector graphics, and the label PDF is generated locally as a vector PDF.</p></details>
       <details><summary>Is my work saved?</summary><p>You can download a JSON backup at any time and load it back later or on another device. With Autosave turned on, the current draft is also kept in this browser's local storage only — it is not uploaded and is removed when you clear the browser data.</p></details>
-      <details><summary>What will SDSOrbit Pro include?</summary><p>Pro is planned as a one-time $19 lifetime license: multiple products with batch ZIP export, a custom company logo on the SDS and label, multilingual label templates (English, Spanish, French) and revision history. It is not on sale yet.</p></details>
+      <details><summary>What is SDSOrbit Pro and how much does it cost?</summary><p>SDSOrbit Pro is an optional one-time $19 lifetime license. It adds a local product library with multiple products, batch ZIP export (each product's 16-section SDS PDF, GHS label PDF and JSON backup in one ZIP) and a custom company logo on the SDS header and the GHS label. The free tool stays free. Buy on Gumroad at <a href="https://2chil.gumroad.com/l/sdsorbit-pro" target="_blank" rel="noopener">2chil.gumroad.com/l/sdsorbit-pro</a>, open the Pro section and click “Already bought? Activate license”.</p></details>
     </div>
     <p class="small muted" style="margin-top:14px">More questions? See the <a href="faq.html">full FAQ</a>, <a href="about.html">about SDSOrbit</a> or the <a href="privacy.html">privacy policy</a>.</p>
   </section>
@@ -311,11 +343,46 @@
   </div>
 </footer>
 
+<!-- ===== PRO ACTIVATION MODAL ===== -->
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="modal-close" id="btnProClose" aria-label="Close">×</button>
+    <span class="pro-pill">Pro</span>
+    <h2 id="proModalTitle">Unlock SDSOrbit Pro — $19 lifetime</h2>
+    <p class="modal-lead">One-time payment. One license key works on every browser and device you use.</p>
+    <ul class="modal-features">
+      <li>Multiple products in a local product library</li>
+      <li>Batch ZIP export — SDS PDF + GHS label PDF + JSON per product</li>
+      <li>Custom company logo on the SDS header and GHS label</li>
+      <li>Priority email support — the free tool stays free forever</li>
+    </ul>
+    <div class="modal-buy-row">
+      <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/sdsorbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+    </div>
+    <div class="modal-divider"><span>Already bought? Activate your license</span></div>
+    <div class="modal-activate" id="modalActivate">
+      <label class="field">
+        <span>License key</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false" />
+      </label>
+      <button type="button" class="btn-primary" id="btnActivate">Activate license</button>
+    </div>
+    <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+    <div class="modal-active" id="modalActive" hidden>
+      <p><strong>Pro is active on this browser.</strong></p>
+      <p class="modal-active-key" id="modalActiveKey"></p>
+      <button type="button" class="btn-secondary" id="btnDeactivate">Deactivate this browser</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/ghs-data.js"></script>
 <script src="assets/sds-engine.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -10,6 +10,8 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var STORE_KEY = 'sdsorbit_draft_v1';
+  var PRO_PRODUCTS_KEY = 'sdsorbit_products_v1';
+  var PRO_BRAND_KEY = 'sdsorbit_brand_v1';
   var state = E.newState();
   var cls = E.classify(state);
   var autosaveOn = true;
@@ -694,6 +696,14 @@
 
     ops.push({ t: 'rect', x: 1.2, y: 1.2, w: w - 2.4, h: h - 2.4, lw: 1.1 });
 
+    if (content.logo && content.logo.dataUrl) {
+      var lw = Math.min(maxW * 0.30, 84 * scale);
+      var lh = lw / (content.logo.aspect || 2);
+      if (lh > h * 0.16) { lh = h * 0.16; lw = lh * (content.logo.aspect || 2); }
+      ops.push({ t: 'image', x: w - pad - lw, y: pad, w: lw, h: lh, src: content.logo.dataUrl });
+      y = Math.max(y, pad + lh + gap);
+    }
+
     function textBlock(str, size, bold, color, opts) {
       opts = opts || {};
       var lines = wrapWords(str, opts.width || maxW, size, bold);
@@ -804,6 +814,8 @@
         });
         t.textContent = op.text;
         g.appendChild(t);
+      } else if (op.t === 'image') {
+        g.appendChild(svgEl('image', { x: (ox + op.x).toFixed(2), y: (oy + op.y).toFixed(2), width: op.w.toFixed(2), height: op.h.toFixed(2), href: op.src, preserveAspectRatio: 'xMidYMid meet' }));
       } else if (op.t === 'picto') {
         var pg = svgEl('g', { transform: 'translate(' + (ox + op.x).toFixed(2) + ' ' + oy + op.y.toFixed(2) + ') scale(' + (op.size / 100).toFixed(4) + ')' });
         pg.appendChild(svgEl('path', { d: D.BORDER_PATH, fill: '#ffffff', stroke: '#d0021b', 'stroke-width': '6', 'stroke-linejoin': 'round' }));
@@ -820,7 +832,7 @@
     var host = $('#label-preview');
     if (!host) return;
     var preset = D.LABEL_PRESETS[state.label.preset] || D.LABEL_PRESETS['4x6'];
-    var content = E.labelContent(state, cls);
+    var content = labelContentWithPro();
     var svg = svgEl('svg', { xmlns: SVG_NS, viewBox: '0 0 ' + preset.w + ' ' + preset.h, role: 'img', 'aria-label': 'GHS label preview' });
     svg.setAttribute('class', 'label-svg');
     var bg = svgEl('rect', { x: 0, y: 0, width: preset.w, height: preset.h, fill: '#ffffff' });
@@ -888,6 +900,8 @@
     var product = state.product;
     var pages = [];
     var page = null, y = 0;
+    var sdsLogo = activeLogo();
+    var sdsLogoImg = sdsLogo ? await embedLogoImage(doc, sdsLogo.dataUrl) : null;
 
     function watermark(pg) {
       pg.drawText('DRAFT', { x: 150, y: 250, size: 118, font: bold, color: rgb(0.72, 0.74, 0.80), opacity: 0.32, rotate: degrees(38) });
@@ -973,6 +987,12 @@
 
     /* ---- Page 1 title block ---- */
     newPage();
+    if (sdsLogoImg) {
+      var slsc = Math.min(110 / (sdsLogoImg.width || 200), 28 / (sdsLogoImg.height || 60));
+      var slw = (sdsLogoImg.width || 200) * slsc, slh = (sdsLogoImg.height || 60) * slsc;
+      page.drawImage(sdsLogoImg, { x: W - M - slw, y: H - 46 - slh + 2, width: slw, height: slh });
+      y -= (slh + 4);
+    }
     page.drawText('SAFETY DATA SHEET — DRAFT', { x: M, y: y - 12, size: 11, font: bold, color: accent });
     y -= 20;
     var titleLines = wrapFor(product.productName || 'Product name', contentW, 21, true);
@@ -1108,10 +1128,12 @@
     return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
   }
 
-  function drawOpsOnPdf(PDFLib, page, pageH, ops, ox, oy, font, bold) {
+  function drawOpsOnPdf(PDFLib, page, pageH, ops, ox, oy, font, bold, logoImg) {
     var rgb = PDFLib.rgb;
     ops.forEach(function (op) {
-      if (op.t === 'rect') {
+      if (op.t === 'image') {
+        if (logoImg) page.drawImage(logoImg, { x: ox + op.x, y: pageH - (oy + op.y) - op.h, width: op.w, height: op.h });
+      } else if (op.t === 'rect') {
         page.drawRectangle({ x: ox + op.x, y: pageH - (oy + op.y) - op.h, width: op.w, height: op.h, borderColor: rgb(0.07, 0.07, 0.07), borderWidth: op.lw || 1, color: undefined });
       } else if (op.t === 'text') {
         var c = rgbHex(op.color || '#111111');
@@ -1133,16 +1155,17 @@
     var PDFLib = window.PDFLib;
     var PDFDocument = PDFLib.PDFDocument, StandardFonts = PDFLib.StandardFonts, rgb = PDFLib.rgb;
     var preset = D.LABEL_PRESETS[state.label.preset] || D.LABEL_PRESETS['4x6'];
-    var content = E.labelContent(state, cls);
+    var content = labelContentWithPro();
 
     var doc = await PDFDocument.create();
     var font = await doc.embedFont(StandardFonts.Helvetica);
     var bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    var logoImg = content.logo ? await embedLogoImage(doc, content.logo.dataUrl) : null;
 
     if (preset.kind === 'single') {
       var page = doc.addPage([preset.w, preset.h]);
       var fit = fitLabel(content, preset.w, preset.h, preset.id);
-      drawOpsOnPdf(PDFLib, page, preset.h, fit.ops, 0, 0, font, bold);
+      drawOpsOnPdf(PDFLib, page, preset.h, fit.ops, 0, 0, font, bold, logoImg);
     } else {
       var pg = doc.addPage([preset.w, preset.h]);
       var cw = preset.cellW, ch = preset.cellH;
@@ -1154,7 +1177,7 @@
       ];
       var fit2 = fitLabel(content, cw, ch, '4x2');
       positions.forEach(function (pos) {
-        drawOpsOnPdf(PDFLib, pg, preset.h, fit2.ops, pos[0], pos[1], font, bold);
+        drawOpsOnPdf(PDFLib, pg, preset.h, fit2.ops, pos[0], pos[1], font, bold, logoImg);
         // trim marks
         var marks = [[pos[0], pos[1]], [pos[0] + cw, pos[1]], [pos[0], pos[1] + ch], [pos[0] + cw, pos[1] + ch]];
         marks.forEach(function (m) {
@@ -1279,6 +1302,285 @@
   /* ------------------------------------------------------------------ *
    * Init                                                                *
    * ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ *
+   * Pro: product library, batch ZIP export, company logo               *
+   * ------------------------------------------------------------------ */
+  function isPro() {
+    return !!(window.SDSPro && window.SDSPro.isActive());
+  }
+  function readJson(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- local ZIP writer (Store/Deflate) ---------- */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    CRC_TABLE = table;
+    return table;
+  }
+  function crc32(bytes) {
+    var table = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosDateTime(d) {
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes) {
+    if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') return null;
+    try {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { return null; }
+  }
+  async function buildZip(entries) {
+    var encoder = new TextEncoder();
+    var stamp = dosDateTime(new Date());
+    var parts = [], central = [], offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encoder.encode(entries[i].name);
+      var raw = entries[i].data;
+      var crc = crc32(raw);
+      var method = 0, payload = raw;
+      if (raw.length > 512) {
+        var deflated = await deflateRaw(raw);
+        if (deflated && deflated.length < raw.length) { method = 8; payload = deflated; }
+      }
+      var local = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true); lv.setUint16(10, stamp.time, true); lv.setUint16(12, stamp.date, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, payload.length, true); lv.setUint32(22, raw.length, true);
+      lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, payload);
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true); cv.setUint16(12, stamp.time, true); cv.setUint16(14, stamp.date, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, payload.length, true); cv.setUint32(24, raw.length, true);
+      cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + payload.length;
+    }
+    var centralSize = 0;
+    for (var j = 0; j < central.length; j++) centralSize += central[j].length;
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    var total = offset + centralSize + eocd.length;
+    var out = new Uint8Array(total), pos = 0;
+    for (var a = 0; a < parts.length; a++) { out.set(parts[a], pos); pos += parts[a].length; }
+    for (var b = 0; b < central.length; b++) { out.set(central[b], pos); pos += central[b].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  /* ---------- company logo (Pro) ---------- */
+  function proBrand() {
+    var b = readJson(PRO_BRAND_KEY, null);
+    if (b && typeof b.logo === 'string' && /^data:image\/(png|jpe?g);base64,/i.test(b.logo)) {
+      return { logo: b.logo, w: Number(b.w) || 2, h: Number(b.h) || 1 };
+    }
+    return { logo: '', w: 2, h: 1 };
+  }
+  function activeLogo() {
+    if (!isPro()) return null;
+    var b = proBrand();
+    if (!b.logo) return null;
+    return { dataUrl: b.logo, aspect: (b.w && b.h) ? b.w / b.h : 2 };
+  }
+  function dataUrlToBytes(dataUrl) {
+    var m = /^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/.exec(String(dataUrl || ''));
+    if (!m) return null;
+    try {
+      var bin = atob(m[1]);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (e) { return null; }
+  }
+  async function embedLogoImage(pdfDoc, dataUrl) {
+    var bytes = dataUrlToBytes(dataUrl);
+    if (!bytes) return null;
+    try {
+      return /^data:image\/png/i.test(dataUrl) ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+    } catch (e) { return null; }
+  }
+  function labelContentWithPro() {
+    var content = E.labelContent(state, cls);
+    var logo = activeLogo();
+    if (logo) content.logo = logo;
+    return content;
+  }
+  function renderLogoPreview() {
+    var img = $('#proLogoPreview');
+    var hint = $('#proLogoHint');
+    var b = proBrand();
+    if (img) {
+      if (b.logo) { img.src = b.logo; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    }
+    if (hint) {
+      hint.textContent = !isPro()
+        ? 'Company logo is part of Pro — activate a license to upload a logo for your SDS and GHS label.'
+        : (b.logo ? 'Logo saved in this browser. It is drawn on the SDS header and the GHS label.' : 'Upload a PNG or JPG logo (max 1 MB) to draw it on the SDS header and the GHS label.');
+    }
+  }
+  function setProLogoFromFile(file) {
+    if (!file) return;
+    if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); if (window.SDSPro) window.SDSPro.openModal(); return; }
+    if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast('Use a PNG or JPG logo under 1 MB.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = String(reader.result || '');
+      var tmp = new Image();
+      tmp.onload = function () {
+        writeJson(PRO_BRAND_KEY, { logo: dataUrl, w: tmp.naturalWidth || 2, h: tmp.naturalHeight || 1 });
+        renderLogoPreview();
+        renderLabelPreview();
+        toast('Company logo saved in this browser.');
+      };
+      tmp.onerror = function () { toast('Could not read that image.'); };
+      tmp.src = dataUrl;
+    };
+    reader.onerror = function () { toast('Could not read that image.'); };
+    reader.readAsDataURL(file);
+  }
+  function clearProLogo() {
+    writeJson(PRO_BRAND_KEY, { logo: '', w: 2, h: 1 });
+    renderLogoPreview();
+    renderLabelPreview();
+    toast('Company logo removed.');
+  }
+
+  /* ---------- product library (Pro) ---------- */
+  function readProducts() {
+    var arr = readJson(PRO_PRODUCTS_KEY, []);
+    return Array.isArray(arr) ? arr.filter(function (e) { return e && e.id && e.state; }) : [];
+  }
+  function renderProductLibrary() {
+    var host = $('#proProductList');
+    var list = readProducts();
+    if (host) {
+      host.innerHTML = list.map(function (e) {
+        return '<div class="pro-item" data-prod-id="' + esc(e.id) + '"><div><strong>' + esc(e.name || 'Untitled product') +
+          '</strong><br><span class="muted small">saved ' + esc(String(e.savedAt || '').slice(0, 16).replace('T', ' ')) +
+          '</span></div><div class="tool-actions"><button type="button" class="btn-secondary btn-sm" data-prod-load="' + esc(e.id) + '">Load</button>' +
+          '<button type="button" class="btn-ghost btn-sm" data-prod-del="' + esc(e.id) + '">Delete</button></div></div>';
+      }).join('');
+    }
+    var empty = $('#proProductEmpty');
+    if (empty) empty.hidden = list.length > 0;
+    var hint = $('#proLibraryHint');
+    if (hint) {
+      hint.textContent = isPro()
+        ? 'Pro active — unlimited saved products (' + list.length + ' saved). Batch ZIP export is available.'
+        : 'Free saves 1 product slot (' + list.length + ' of 1 used). Pro unlocks unlimited products, batch ZIP export and company logo.';
+    }
+  }
+  function saveProductToLibrary() {
+    var list = readProducts();
+    if (!isPro() && list.length >= 1) {
+      toast('Free saves 1 product slot. Unlock Pro for unlimited products and batch ZIP export.');
+      if (window.SDSPro) window.SDSPro.openModal();
+      return;
+    }
+    if (!hasStarted(state)) { toast('Add a product name or ingredient first.'); return; }
+    var name = ($('#proProductName') && $('#proProductName').value || '').trim() || state.product.productName || 'Untitled product';
+    state.savedAt = new Date().toISOString();
+    list.unshift({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
+    if (list.length > 100) list = list.slice(0, 100);
+    writeJson(PRO_PRODUCTS_KEY, list);
+    if ($('#proProductName')) $('#proProductName').value = '';
+    renderProductLibrary();
+    toast('Product saved to the local library: ' + name);
+  }
+  function loadProductFromLibrary(id) {
+    var list = readProducts(), e = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { e = list[i]; break; } }
+    if (!e) return;
+    if (hasStarted(state) && !window.confirm('Load the saved product "' + (e.name || 'Untitled') + '"? The current draft will be replaced.')) return;
+    state = E.normalizeLoaded(JSON.parse(JSON.stringify(e.state)));
+    rebuildAll();
+    toast('Product loaded: ' + (e.name || 'Untitled') + '.');
+  }
+  function deleteProductFromLibrary(id) {
+    var list = readProducts().filter(function (e) { return e.id !== id; });
+    writeJson(PRO_PRODUCTS_KEY, list);
+    renderProductLibrary();
+    toast('Saved product removed from the library.');
+  }
+  async function buildProductBatchZip() {
+    if (!isPro()) {
+      toast('Batch ZIP export is a Pro feature. Activate a license to use it.');
+      if (window.SDSPro) window.SDSPro.openModal();
+      return;
+    }
+    var list = readProducts();
+    if (!list.length) { toast('Save at least one product in the library first.'); return; }
+    var btn = $('#proBatchZipBtn');
+    if (btn) btn.disabled = true;
+    var origState = state, origCls = cls;
+    try {
+      var entries = [];
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        state = E.normalizeLoaded(JSON.parse(JSON.stringify(e.state)));
+        cls = E.classify(state);
+        E.syncLabel(state, cls);
+        if (hasStarted(state)) E.applyAutoFill(state, cls);
+        var base = slug(e.name || state.product.productName);
+        var sdsBytes = await buildSdsPdf();
+        var labelBytes = await buildLabelPdf();
+        var jsonBytes = new TextEncoder().encode(JSON.stringify(state, null, 2));
+        entries.push({ name: base + '-sds-draft.pdf', data: sdsBytes });
+        entries.push({ name: base + '-ghs-label.pdf', data: labelBytes });
+        entries.push({ name: base + '.json', data: jsonBytes });
+      }
+      var note = 'SDSOrbit product library export\nProducts: ' + list.map(function (x) { return x.name || 'Untitled'; }).join(', ') +
+        '\nGenerated: ' + new Date().toISOString() +
+        '\n\nEach product includes a 16-section SDS DRAFT PDF, a GHS label PDF and a JSON backup.\nDRAFT authoring helper — not legal/regulatory compliance certification. Verify final SDS & GHS classifications with a qualified EHS/regulatory professional.\n';
+      entries.push({ name: 'manifest.txt', data: new TextEncoder().encode(note) });
+      var zipBytes = await buildZip(entries);
+      downloadBytes(zipBytes, 'sdsorbit-products.zip', 'application/zip');
+      toast('Product library ZIP downloaded — ' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '.');
+    } catch (err) {
+      console.error(err);
+      toast('Could not build the product ZIP: ' + err.message);
+    } finally {
+      state = origState; cls = origCls;
+      try { refreshLive(); } catch (e) { /* noop */ }
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function applyProFeatures() {
+    renderProductLibrary();
+    renderLogoPreview();
+    renderLabelPreview();
+    var hint = $('#proBatchHint');
+    if (hint) hint.textContent = isPro()
+      ? 'Pro active — the batch ZIP contains every saved product\'s SDS PDF, GHS label PDF and JSON backup.'
+      : 'Batch ZIP export is part of Pro — the free tool keeps single-product SDS, label and JSON downloads.';
+  }
+
   function bindStatic() {
     $$('.tab').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
     document.addEventListener('click', function (ev) {
@@ -1302,6 +1604,24 @@
     $('#clear-all').addEventListener('click', doClear);
     $('#download-sds').addEventListener('click', doDownloadSds);
     $('#download-label').addEventListener('click', doDownloadLabel);
+    if ($('#proSaveProductBtn')) $('#proSaveProductBtn').addEventListener('click', saveProductToLibrary);
+    if ($('#proProductList')) $('#proProductList').addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-prod-load],[data-prod-del]') : null;
+      if (!t) return;
+      if (t.getAttribute('data-prod-load')) loadProductFromLibrary(t.getAttribute('data-prod-load'));
+      else if (t.getAttribute('data-prod-del')) deleteProductFromLibrary(t.getAttribute('data-prod-del'));
+    });
+    if ($('#proBatchZipBtn')) $('#proBatchZipBtn').addEventListener('click', buildProductBatchZip);
+    if ($('#proLogoBtn')) $('#proLogoBtn').addEventListener('click', function () {
+      if (!isPro()) { toast('Company logo is a Pro feature. Activate a license to use it.'); if (window.SDSPro) window.SDSPro.openModal(); return; }
+      $('#proLogoInput').click();
+    });
+    if ($('#proLogoInput')) $('#proLogoInput').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      setProLogoFromFile(f);
+      e.target.value = '';
+    });
+    if ($('#proLogoClearBtn')) $('#proLogoClearBtn').addEventListener('click', clearProLogo);
     $('#autofill-empty').addEventListener('click', function () {
       // fills only empty auto fields (does not overwrite user edits)
       var auto = E.computeAuto(state, cls);
@@ -1341,8 +1661,10 @@
   }
 
   function init() {
+    window.__toast = toast;
     labelPreviewHost = $('#label-preview');
     bindStatic();
+    if (window.SDSPro) window.SDSPro.onChange(applyProFeatures);
 
     var restored = false;
     try { restored = loadFromStore(); } catch (e) { restored = false; }
@@ -1359,12 +1681,13 @@
 
     // expose read-only hooks for automated tests
     window.__SDSORBIT__ = {
+      isPro: isPro,
       getState: function () { return JSON.parse(JSON.stringify(state)); },
       getCls: function () { return JSON.parse(JSON.stringify(cls)); },
       loadSample: doLoadSample
     };
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); applyProFeatures(); });
+  else { init(); applyProFeatures(); }
 })();

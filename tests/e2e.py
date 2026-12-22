@@ -95,7 +95,7 @@ def png_size(data):
 def static_checks(base):
     files = ["index.html", "faq.html", "about.html", "privacy.html", "404.html",
              "robots.txt", "sitemap.xml", "README.md", "THIRD_PARTY_LICENSES.md", ".nojekyll",
-             "assets/style.css", "assets/app.js", "assets/ghs-data.js", "assets/sds-engine.js",
+             "assets/style.css", "assets/app.js", "assets/pro.js", "assets/ghs-data.js", "assets/sds-engine.js",
              "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     for f in files:
         st, body = http_get(base + "/" + f)
@@ -121,7 +121,7 @@ def static_checks(base):
                 "saveimageas.runlocaltools.com", "gridtosheet.runlocaltools.com", "waveorbit.runlocaltools.com",
                 "upscalenest.runlocaltools.com", "invoorbit.runlocaltools.com"]:
         check("index sibling footer link: " + sib, sib in html)
-    check("index Pro planned badge", "Planned — not on sale yet" in html and "$19" in html)
+    check("index Pro live (Gumroad $19 + license modal)", "https://2chil.gumroad.com/l/sdsorbit-pro" in html and "$19" in html and 'id="proModal"' in html and 'id="proActivateBtn"' in html and "Already bought? Activate license" in html)
     check("index mentions 9 pictograms", "GHS pictogram" in html or "9 built-in GHS pictograms" in html)
 
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)

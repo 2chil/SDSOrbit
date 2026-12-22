@@ -17,9 +17,11 @@ SDSOrbit is a free, static web tool that helps small chemical, cosmetics, soap, 
 - **Sample formulation** ("Citrus Cleaner Degreaser") to explore the tool in one click, plus clear/reset.
 - **SEO & legal pages** — `index.html`, `faq.html`, `about.html`, `privacy.html`, `404.html`, `sitemap.xml`, `robots.txt`, canonical/OG/Twitter tags, JSON-LD (WebSite, WebApplication, FAQPage), footer links to the RunLocalTools hub and sibling tools.
 
-## SDSOrbit Pro — $19 one-time (planned, not on sale)
+## SDSOrbit Pro — $19 one-time (live)
 
-The MVP shows a "Planned — not on sale yet" section listing the intended Pro features: multiple products with batch ZIP export, custom company logo on the SDS and label, multilingual label templates (English/Spanish/French), revision history and a local ingredient library. No payment link or license check is live. The DRAFT notice and 100% local processing remain in every tier.
+Gumroad: https://2chil.gumroad.com/l/sdsorbit-pro · License API product ID `JnQXCXl95q9DmYbrD6t5Ng==` · `assets/pro.js` (`window.SDSPro`).
+
+Included: local product library with multiple products (free: 1 saved product), batch ZIP export (SDS PDF + GHS label PDF + JSON per product), custom company logo on the SDS header and GHS label. Storage keys: `sdsorbit_pro_license`, `sdsorbit_products_v1`, `sdsorbit_brand_v1`. The DRAFT notice and 100% local processing remain in every tier.
 
 ## Privacy
 
