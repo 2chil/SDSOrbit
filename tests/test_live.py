@@ -215,10 +215,10 @@ async def main():
         def _ga(u):
             return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
         check("live network: zero failed responses (non-GA)", len([f for f in audit["failed"] if not _ga(str(f))]) == 0, audit["failed"][:3])
-        check("live network: all GET", all(r["method"] == "GET" for r in audit["requests"]))
+        check("live network: all GET (GA4 collect POST allowed)", all(r["method"] == "GET" or _ga(r["url"]) for r in audit["requests"]))
         hosts = sorted(set(re.sub(r"^https?://([^/]+).*$", r"\1", r["url"]) for r in audit["requests"]))
         check("live network: only sdsorbit.runlocaltools.com + GA4", all(h == HOST or _ga(h) for h in hosts), hosts)
-        check("live network: no request bodies", all(not r["post"] for r in audit["requests"]))
+        check("live network: no request bodies (GA4 collect POST allowed)", all(not r["post"] or _ga(r["url"]) for r in audit["requests"]))
         check("live: no cookies", (await page.evaluate("document.cookie")) == "")
         await ctx.close()
 

@@ -1700,6 +1700,19 @@
       getCls: function () { return JSON.parse(JSON.stringify(cls)); },
       loadSample: doLoadSample
     };
+
+    // Deep link a tab (e.g. /#label from the "GHS label maker" links on sub-pages)
+    function applyHashTab() {
+      var h = (location.hash || '').replace('#', '');
+      if (!h || document.getElementById(h)) return;
+      var btn = document.querySelector('.tab[data-tab="' + h + '"]');
+      if (!btn) return;
+      setTab(h);
+      var shell = document.getElementById('tool');
+      if (shell) shell.scrollIntoView();
+    }
+    applyHashTab();
+    window.addEventListener('hashchange', applyHashTab);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); applyProFeatures(); });
