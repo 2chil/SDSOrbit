@@ -158,10 +158,11 @@ def static_checks(base):
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall(".//s:loc", ns)]
-    check("sitemap 8 URLs", len(locs) == 8, locs)
+    check("sitemap 9 URLs", len(locs) == 9, locs)
     for u in [CANONICAL, CANONICAL + "faq.html", CANONICAL + "about.html", CANONICAL + "privacy.html",
               CANONICAL + "sds-generator-free.html", CANONICAL + "ghs-label-maker.html",
-              CANONICAL + "osha-16-section-sds-template.html", CANONICAL + "chemical-safety-data-sheet-maker.html"]:
+              CANONICAL + "osha-16-section-sds-template.html", CANONICAL + "chemical-safety-data-sheet-maker.html",
+              CANONICAL + "sds-manager-alternative.html"]:
         check("sitemap includes " + u, u in locs)
 
     st, rb = http_get(base + "/robots.txt")

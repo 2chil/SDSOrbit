@@ -85,7 +85,7 @@ async def main():
 
     for p in ["", "faq.html", "about.html", "privacy.html", "robots.txt", "sitemap.xml",
               "sds-generator-free.html", "ghs-label-maker.html", "osha-16-section-sds-template.html",
-              "chemical-safety-data-sheet-maker.html", "assets/consent.js",
+              "chemical-safety-data-sheet-maker.html", "sds-manager-alternative.html", "assets/consent.js",
               "assets/style.css", "assets/app.js", "assets/ghs-data.js", "assets/sds-engine.js",
               "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]:
         st, body, _ = fetch(BASE + p)
@@ -102,7 +102,8 @@ async def main():
     st, sm, _ = fetch(BASE + "sitemap.xml")
     sm = sm.decode()
     for u in [BASE, BASE + "faq.html", BASE + "about.html", BASE + "privacy.html", BASE + "sds-generator-free.html",
-              BASE + "ghs-label-maker.html", BASE + "osha-16-section-sds-template.html", BASE + "chemical-safety-data-sheet-maker.html"]:
+              BASE + "ghs-label-maker.html", BASE + "osha-16-section-sds-template.html", BASE + "chemical-safety-data-sheet-maker.html",
+              BASE + "sds-manager-alternative.html"]:
         check("live sitemap URL: " + u, f"<loc>{u}</loc>" in sm)
 
     audit = {"requests": [], "page_errors": [], "console_errors": [], "failed": []}
