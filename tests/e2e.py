@@ -158,12 +158,32 @@ def static_checks(base):
     root = ET.fromstring(sm)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall(".//s:loc", ns)]
-    check("sitemap 9 URLs", len(locs) == 9, locs)
+    check("sitemap 10 URLs", len(locs) == 10, locs)
     for u in [CANONICAL, CANONICAL + "faq.html", CANONICAL + "about.html", CANONICAL + "privacy.html",
               CANONICAL + "sds-generator-free.html", CANONICAL + "ghs-label-maker.html",
               CANONICAL + "osha-16-section-sds-template.html", CANONICAL + "chemical-safety-data-sheet-maker.html",
-              CANONICAL + "sds-manager-alternative.html"]:
+              CANONICAL + "sds-manager-alternative.html", CANONICAL + "msdsonline-alternative.html"]:
         check("sitemap includes " + u, u in locs)
+
+    st, alt = http_get(base + "/msdsonline-alternative.html")
+    alt = alt.decode("utf-8")
+    check("msdsonline-alternative 200", st == 200 and len(alt) > 0, st)
+    check("msdsonline-alternative canonical", f'<link rel="canonical" href="{CANONICAL}msdsonline-alternative.html" />' in alt)
+    alt_title = re.search(r"<title>(.*?)</title>", alt).group(1)
+    check("msdsonline-alternative title 55-62 chars", 55 <= len(alt_title) <= 62, len(alt_title))
+    alt_desc = re.search(r'<meta name="description" content="(.*?)"', alt).group(1)
+    check("msdsonline-alternative description 135-158 chars", 135 <= len(alt_desc) <= 158, len(alt_desc))
+    check("msdsonline-alternative 2 pro-cta", alt.count('class="pro-cta"') == 2, alt.count('class="pro-cta"'))
+    check("msdsonline-alternative pro-cta copy", "$19 once, no subscription" in alt and "Try Tool →" in alt and "Buy Pro — $19" in alt and "https://2chil.gumroad.com/l/sdsorbit-pro" in alt)
+    check("msdsonline-alternative disclaimer", DISCLAIMER in alt and "qualified EHS or regulatory professional" in alt)
+    am = re.search(r'<script type="application/ld\+json">(.*?)</script>', alt, re.S)
+    ald = json.loads(am.group(1))
+    atypes = [g.get("@type") for g in ald.get("@graph", [])]
+    check("msdsonline-alternative JSON-LD WebPage+BreadcrumbList+FAQPage", atypes == ["WebPage", "BreadcrumbList", "FAQPage"], atypes)
+    afaq = [g for g in ald["@graph"] if g.get("@type") == "FAQPage"][0]["mainEntity"]
+    check("msdsonline-alternative FAQPage 6 questions", len(afaq) == 6, len(afaq))
+    check("msdsonline-alternative visible FAQ 6", alt.count("<details") == 6, alt.count("<details"))
+    check("msdsonline-alternative linked from index", 'href="msdsonline-alternative.html"' in html)
 
     st, rb = http_get(base + "/robots.txt")
     rb = rb.decode()
